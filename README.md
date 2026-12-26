@@ -1,8 +1,10 @@
-# observatory-editorial-skill
+# Observatory Claude Skill
 
-A free Claude skill for financial and analytical interfaces that read like a well-set annual report.
+Two free Claude skills for financial and analytical interfaces that read like a well-set annual report.
 
-`Claude Code skill` | `Plain HTML and CSS` | `No dependencies` | `MIT`
+`Claude Code skills` | `Plain HTML and CSS` | `No dependencies` | `MIT`
+
+Made by [Observatory Studio](https://observatory-studio.pages.dev/), which also sells [Exhibit Studio](https://observatory-studio.pages.dev/#exhibit-studio) and [Observatory UI Kit](https://observatory-studio.pages.dev/#ui-kit).
 
 The paid component set, Observatory UI Kit, one-time payment: [Solo, $29](https://buy.polar.sh/polar_cl_afnQG1UmCvf1w4081MVVP06mndC8hQfHbQp8h2QjEyy) or [Studio, $49](https://buy.polar.sh/polar_cl_ZLHTiAEI6zRo3X5F1WQW1wwsdoNuvP4uqcEkM478rRL)
 
@@ -10,12 +12,21 @@ The paid component set, Observatory UI Kit, one-time payment: [Solo, $29](https:
 
 ## What it does
 
-This skill teaches Claude Code to build financial and analytical interfaces in a museum-grade editorial style: Obsidian and Parchment themes, hairline rules, serif titles and tabular numerals. It gives Claude concrete bans and numbers, so the output avoids the usual AI slop of gradients, glows and oversized rounded cards. Cursor and Codex can use the same rules through a short manual step.
+The repository has two skills. Use either one alone, or both together.
+
+| Skill | What it does | What it carries |
+| --- | --- | --- |
+| `observatory-editorial` | Sets the house style for a whole page: dashboards, KPI strips, exhibits, reports | Rules, design tokens and a list of 14 bans |
+| `editorial-ledger` | Sets financial tables properly, above all actual against budget | Rules, design tokens, the Ledger component from Observatory UI Kit, and a script that checks totals equal their parts |
+
+`observatory-editorial` teaches Claude Code to build financial and analytical interfaces in a museum-grade editorial style: Obsidian and Parchment themes, hairline rules, serif titles and tabular numerals. It gives Claude concrete bans and numbers, so the output avoids the usual AI slop of gradients, glows and oversized rounded cards. Cursor and Codex can use the same rules through a short manual step.
+
+`editorial-ledger` gives Claude a finished component, so the table is not redrawn from scratch each time. Totals are added up from their rows, and every variance is marked in words as well as color.
 
 ## What is in the repo
 
 ```text
-observatory-editorial-skill/
+observatory-claude-skill/
 ├── .gitignore
 ├── README.md
 ├── DESIGN-EXCERPT.md
@@ -24,10 +35,19 @@ observatory-editorial-skill/
 │   ├── .gitkeep
 │   └── hero-obsidian.png
 ├── skills/
-│   └── observatory-editorial/
+│   ├── observatory-editorial/
+│   │   ├── SKILL.md             instructions Claude loads
+│   │   ├── tokens.css           Obsidian and Parchment tokens
+│   │   └── NEVER-DO.md          the 14 bans
+│   └── editorial-ledger/
 │       ├── SKILL.md             instructions Claude loads
-│       ├── tokens.css           Obsidian and Parchment tokens
-│       └── NEVER-DO.md          the 14 bans
+│       ├── assets/
+│       │   ├── obs-ledger.js    the Ledger component, one file
+│       │   └── tokens.css       Obsidian and Parchment tokens
+│       ├── references/
+│       │   └── component.md     data shape, attributes, React usage
+│       └── scripts/
+│           └── foot.mjs         checks that totals equal their parts
 └── examples/
     ├── kpi-strip.html
     ├── variance-table.html
@@ -40,19 +60,23 @@ Each example is a single HTML file. Open it in a browser. There is nothing to bu
 
 ### Claude Code: personal (all your projects)
 
+This installs both skills.
+
 ```bash
-git clone "https://github.com/alexrajcoomar/observatory-claude-skill" observatory-editorial-skill && mkdir -p ~/.claude/skills/observatory-editorial && cp -R observatory-editorial-skill/skills/observatory-editorial/. ~/.claude/skills/observatory-editorial/
+git clone "https://github.com/alexrajcoomar/observatory-claude-skill" && mkdir -p ~/.claude/skills && cp -R observatory-claude-skill/skills/observatory-editorial observatory-claude-skill/skills/editorial-ledger ~/.claude/skills/
 ```
+
+For one skill only, leave the other folder out of the last command.
 
 ### Claude Code: one project
 
-Run this from your project root.
+Run this from your project root. It installs both skills.
 
 ```bash
-src="$(mktemp -d)" && git clone "https://github.com/alexrajcoomar/observatory-claude-skill" "$src" && mkdir -p .claude/skills/observatory-editorial && cp -R "$src/skills/observatory-editorial/." .claude/skills/observatory-editorial/ && cp "$src/DESIGN-EXCERPT.md" .
+src="$(mktemp -d)" && git clone "https://github.com/alexrajcoomar/observatory-claude-skill" "$src" && mkdir -p .claude/skills && cp -R "$src/skills/observatory-editorial" "$src/skills/editorial-ledger" .claude/skills/ && cp "$src/DESIGN-EXCERPT.md" .
 ```
 
-Claude loads the skill when your request matches its description. You can also call it by name with `/observatory-editorial`.
+Claude loads a skill when your request matches its description. You can also call one by name with `/observatory-editorial` or `/editorial-ledger`.
 
 ### Optional: one line for CLAUDE.md
 
@@ -70,6 +94,8 @@ This is not a skill install. You copy the rules by hand.
 2. Paste in the contents of `tokens.css` and `NEVER-DO.md`.
 3. In the rule settings, apply it to your UI files.
 
+These steps cover `observatory-editorial`. To use Ledger in any editor, or with no AI at all, copy `skills/editorial-ledger/assets/obs-ledger.js` into your page and follow `skills/editorial-ledger/references/component.md`.
+
 ### Codex (manual step)
 
 1. Open or create `AGENTS.md` in your project root.
@@ -78,7 +104,7 @@ This is not a skill install. You copy the rules by hand.
 
 ## Usage
 
-Three prompts that should trigger the skill. Output varies from run to run, so review it as you would any draft.
+Four prompts that should trigger a skill. Output varies from run to run, so review it as you would any draft.
 
 **1. KPI strip**
 
@@ -98,9 +124,15 @@ Expect right-aligned columns, units in the headers, negatives in parentheses, va
 
 Expect a framed plate in Parchment: exhibit number, serif title, labeled chart, one gold highlight and a source line.
 
-## The skill, in full
+**4. Ledger**
 
-This is `skills/observatory-editorial/SKILL.md`. It is useful on its own.
+> Set this budget report as an editorial ledger. Use the figures in budget.csv.
+
+Expect the Ledger component with your figures in it: parentheses for negatives, F or U beside each variance, and totals added up from their rows. If a total you gave does not equal its parts, Claude should tell you the difference.
+
+## The observatory-editorial skill, in full
+
+This is `skills/observatory-editorial/SKILL.md`. It is useful on its own. The other skill is in `skills/editorial-ledger/SKILL.md`.
 
 ```markdown
 ---
@@ -227,41 +259,48 @@ Read NEVER-DO.md for the full ban list.
 }
 ```
 
-## Free skill and Observatory UI Kit
+## Free skills and Observatory UI Kit
 
-The skill teaches Claude the rules. The kit gives you finished components to start from.
+The skills teach Claude the rules, and one component, Ledger, comes with them. The kit gives you the finished set.
 
-| | Free skill | Solo | Studio |
+| | Free skills | Solo | Studio |
 | --- | --- | --- | --- |
 | Price | $0 | $29 one-time | $49 one-time |
-| Contents | Skill and 3 examples | 8 components | All 9 components, adding Dither Field |
+| Contents | 2 skills, the Ledger component and 3 examples | 8 components, including Ledger | All 9 components, adding Dither Field |
 | Design tokens | Yes | Yes | Yes |
-| Component code and a prompt for each component | No | Yes | Yes |
+| Component code | Ledger only | All 8 | All 9 |
+| A prompt for each component | No | Yes | Yes |
 | Catalog with live controls | No | Yes | Yes |
 | Claude skill for the whole kit | No | Yes | Yes |
 | License | MIT | One person | One company |
 
-If the free skill covers your needs, use it and stop there. If you want finished components with their code and prompts ready to copy: [Solo, $29](https://buy.polar.sh/polar_cl_afnQG1UmCvf1w4081MVVP06mndC8hQfHbQp8h2QjEyy) or [Studio, $49](https://buy.polar.sh/polar_cl_ZLHTiAEI6zRo3X5F1WQW1wwsdoNuvP4uqcEkM478rRL).
+If the free skills cover your needs, use them and stop there. If you want the finished set with code and prompts ready to copy: [Solo, $29](https://buy.polar.sh/polar_cl_afnQG1UmCvf1w4081MVVP06mndC8hQfHbQp8h2QjEyy) or [Studio, $49](https://buy.polar.sh/polar_cl_ZLHTiAEI6zRo3X5F1WQW1wwsdoNuvP4uqcEkM478rRL). To see all nine components working first, open the [free UI Kit demo](https://observatory-studio.pages.dev/demos/ui-kit/).
+
+## Exhibit Studio
+
+A separate paid product for making finance exhibits rather than interfaces. It includes a page that opens in your browser and saves PNG, SVG and Excel, plus 3 Excel workbooks, 6 Python scripts and 1 AI skill file. One-time payment: [Pro, $24, for one person](https://buy.polar.sh/polar_cl_QApxKniRWfBBrCgHqtdszWry1XMXAVYzkdDH64aXXyD) or [Team, $49, for up to 5 people](https://buy.polar.sh/polar_cl_sGg2jLWY2jHWpLoDO6xJFQOtzWegWw47Wqps82srF1F).
+
+Try the [free Exhibit Studio demo](https://observatory-studio.pages.dev/demos/exhibit-studio/): drag, type or paste figures and the exhibit redraws. Saving files comes with the paid version.
 
 ## FAQ
 
-**Do I need the paid kit to use this skill?**
-No. The skill, tokens and examples work on their own.
+**Do I need the paid kit to use these skills?**
+No. Both skills, the Ledger component, the tokens and the examples work on their own.
 
-**Can I use the free skill in client or commercial work?**
-Yes. This repo is MIT licensed. The paid kit is licensed separately.
+**Can I use the free skills in client or commercial work?**
+Yes. This repo is MIT licensed, Ledger included. The paid kit is licensed separately.
 
 **Is the paid kit a subscription?**
 No. Both tiers are a single payment.
 
-**Claude did not use the skill. What now?**
-Check that the file is at `~/.claude/skills/observatory-editorial/SKILL.md` or `.claude/skills/observatory-editorial/SKILL.md`. Start a new session, then call `/observatory-editorial` by name.
+**Claude did not use a skill. What now?**
+Check that the file is at `~/.claude/skills/observatory-editorial/SKILL.md` or `.claude/skills/observatory-editorial/SKILL.md`, or the same path with `editorial-ledger`. Start a new session, then call `/observatory-editorial` or `/editorial-ledger` by name.
 
 **Does it require React or a build step?**
-No. The examples are plain HTML, CSS and JavaScript. If your project uses a framework, ask Claude to follow the same tokens inside it.
+No. The examples and Ledger are plain HTML, CSS and JavaScript. If your project uses a framework, ask Claude to follow the same tokens inside it. `references/component.md` shows Ledger in React.
 
 **Will it check my accounting?**
-No. It asks Claude to keep totals footing and not to invent figures. You still need to verify every number.
+No. The skills ask Claude to keep totals footing and not to invent figures, and `foot.mjs` checks that Ledger totals equal their parts. You still need to verify every number.
 
 ## Contributing
 
@@ -273,6 +312,6 @@ Pull requests should keep the Never Do list intact and pass the self-check above
 
 The contents of this repository are released under the MIT License. See `LICENSE`.
 
-Observatory UI Kit (Solo and Studio) is a separate paid product with its own license. The MIT license here does not extend to it.
+That includes the Ledger component in `skills/editorial-ledger`. Observatory UI Kit (Solo and Studio) and Exhibit Studio (Pro and Team) are separate paid products with their own licenses. The MIT license here does not extend to the rest of either one.
 
 Maintained by Observatory UI Kit.

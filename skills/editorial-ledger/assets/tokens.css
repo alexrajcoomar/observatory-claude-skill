@@ -1,0 +1,21 @@
+/* Observatory UI Kit tokens. Set color-scheme to dark or light on any ancestor and every value follows. */
+:root {
+  --obs-bg: light-dark(#f6f3ec, #0b0d10);
+  --obs-surface: light-dark(#fcfaf5, #11151b);
+  --obs-surface-subtle: light-dark(#efebe1, #161b23);
+  --obs-ink: light-dark(#17191c, #ece8df);
+  --obs-muted: light-dark(#55524b, #9aa3ad);
+  --obs-line: light-dark(rgba(23, 25, 28, 0.16), rgba(255, 255, 255, 0.13));
+  --obs-line-strong: light-dark(rgba(23, 25, 28, 0.5), rgba(255, 255, 255, 0.42));
+  --obs-accent: light-dark(#8a5a18, #d4a853);
+  --obs-accent-ink: light-dark(#fcfaf5, #0b0d10);
+  --obs-positive: light-dark(#1f5a38, #8fc9a6);
+  --obs-negative: light-dark(#8f2d1f, #e8a08f);
+  --obs-indigo: light-dark(#2b3566, #4a5590);
+  --obs-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --obs-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --obs-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  color-scheme: dark;
+}
+[data-theme="dark"] { color-scheme: dark; }
+[data-theme="light"] { color-scheme: light; }
