@@ -1,0 +1,56 @@
+/* Observatory editorial tokens. Obsidian is the default. Set data-theme="light" on <html> for Parchment. */
+
+:root,
+[data-theme="dark"] {                 /* Obsidian (default) */
+  --bg: #0b0d10;
+  --surface: #11151b;
+  --surface-subtle: #161b23;
+  --ink: #ece8df;
+  --ink-muted: #9aa3ad;
+  --border: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.28);
+  --rule-heavy: #ece8df;
+  --accent: #d4a853;
+  --accent-ink: #0b0d10;
+  --accent-soft: #1d1c17;
+  --positive: #8fc9a6;
+  --negative: #e8a08f;
+  --indigo: #4a5590;
+  color-scheme: dark;
+
+  --radius: 2px;
+  --dur-fast: 120ms;
+  --dur-base: 220ms;
+  --dur-slow: 480ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+[data-theme="light"] {                /* Parchment */
+  --bg: #f6f3ec;
+  --surface: #fcfaf5;
+  --surface-subtle: #efebe1;
+  --ink: #17191c;
+  --ink-muted: #55524b;
+  --border: rgba(23, 25, 28, 0.14);
+  --border-strong: rgba(23, 25, 28, 0.34);
+  --rule-heavy: #17191c;
+  --accent: #8a5a18;
+  --accent-ink: #fcfaf5;
+  --accent-soft: #efe6d3;
+  --positive: #1f5a38;
+  --negative: #8f2d1f;
+  --indigo: #2b3566;
+  color-scheme: light;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

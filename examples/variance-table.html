@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q3 operating expenses</title>
+<style>
+:root,
+[data-theme="dark"] {
+  --bg: #0b0d10;
+  --surface: #11151b;
+  --surface-subtle: #161b23;
+  --ink: #ece8df;
+  --ink-muted: #9aa3ad;
+  --border: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.28);
+  --rule-heavy: #ece8df;
+  --accent: #d4a853;
+  --accent-ink: #0b0d10;
+  --accent-soft: #1d1c17;
+  --positive: #8fc9a6;
+  --negative: #e8a08f;
+  --indigo: #4a5590;
+  color-scheme: dark;
+
+  --radius: 2px;
+  --dur-fast: 120ms;
+  --dur-base: 220ms;
+  --dur-slow: 480ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+[data-theme="light"] {
+  --bg: #f6f3ec;
+  --surface: #fcfaf5;
+  --surface-subtle: #efebe1;
+  --ink: #17191c;
+  --ink-muted: #55524b;
+  --border: rgba(23, 25, 28, 0.14);
+  --border-strong: rgba(23, 25, 28, 0.34);
+  --rule-heavy: #17191c;
+  --accent: #8a5a18;
+  --accent-ink: #fcfaf5;
+  --accent-soft: #efe6d3;
+  --positive: #1f5a38;
+  --negative: #8f2d1f;
+  --indigo: #2b3566;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--font-body); font-variant-numeric: tabular-nums lining-nums; }
+main { max-width: 1140px; margin: 0 auto; padding: 48px 24px 64px; }
+header { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between; border-bottom: 1px solid var(--rule-heavy); padding-bottom: 16px; }
+h1 { margin: 0; font: 400 40px/1.1 var(--font-display); }
+.label { margin: 0 0 8px; font-size: 12px; line-height: 1.4; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; }
+button { font: 14px/1.5 var(--font-body); color: var(--ink); background: transparent; border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 8px 16px; cursor: pointer; transition: background-color var(--dur-fast) var(--ease-out); }
+button:hover { background: var(--surface-subtle); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.source { margin: 16px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink-muted); max-width: 68ch; }
+@media (max-width: 600px) {
+  main { padding: 32px 20px 48px; }
+  h1 { font-size: 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+table { width: 100%; margin-top: 32px; border-collapse: collapse; font-size: 17px; }
+th, td { padding: 12px 8px; text-align: right; border-bottom: 1px solid var(--border); vertical-align: bottom; }
+th:first-child { text-align: left; padding-left: 0; }
+th:last-child, td:last-child { padding-right: 0; }
+thead th { font-size: 12px; line-height: 1.4; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; color: var(--ink-muted); border-bottom: 1px solid var(--border-strong); }
+tbody th { font-weight: 400; }
+tfoot th, tfoot td { border-top: 2px solid var(--rule-heavy); border-bottom: 1px solid var(--rule-heavy); font-weight: 600; }
+tfoot .var { color: var(--accent); }
+.fav { color: var(--positive); }
+.adv { color: var(--negative); }
+@media (max-width: 600px) {
+  table { font-size: 13px; }
+  th, td { padding: 8px 3px; }
+  thead th { font-size: 10px; letter-spacing: 0.02em; }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div>
+    <p class="label">Budget vs actual</p>
+    <h1>Q3 operating expenses</h1>
+  </div>
+  <div class="controls"><button type="button" id="theme">Theme: Obsidian</button></div>
+</header>
+<table>
+    <caption class="label" style="text-align:left">Amounts in $ thousands</caption>
+    <thead>
+      <tr><th scope="col">Line item</th><th scope="col">Budget</th><th scope="col">Actual</th><th scope="col">Var.</th><th scope="col">Var. %</th><th scope="col">Effect</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Salaries and wages</th><td>1,860</td><td>1,905</td><td class="var">45</td><td>2.4%</td><td class="adv">Adv</td></tr>
+      <tr><th scope="row">Rent and occupancy</th><td>420</td><td>414</td><td class="var">(6)</td><td>(1.4%)</td><td class="fav">Fav</td></tr>
+      <tr><th scope="row">Software and subscriptions</th><td>215</td><td>238</td><td class="var">23</td><td>10.7%</td><td class="adv">Adv</td></tr>
+      <tr><th scope="row">Marketing</th><td>540</td><td>486</td><td class="var">(54)</td><td>(10.0%)</td><td class="fav">Fav</td></tr>
+      <tr><th scope="row">Travel</th><td>130</td><td>147</td><td class="var">17</td><td>13.1%</td><td class="adv">Adv</td></tr>
+      <tr><th scope="row">Professional fees</th><td>175</td><td>162</td><td class="var">(13)</td><td>(7.4%)</td><td class="fav">Fav</td></tr>
+    </tbody>
+    <tfoot>
+      <tr><th scope="row">Total</th><td>3,340</td><td>3,352</td><td class="var">12</td><td>0.4%</td><td class="adv">Adv</td></tr>
+    </tfoot>
+  </table>
+<p class="source">Source: Sample figures. Variance is actual less budget. For expenses, a figure in parentheses is under budget (Fav). Adv means over budget.</p>
+</main>
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var themeButton = document.getElementById("theme");
+  themeButton.addEventListener("click", function () {
+    var light = root.getAttribute("data-theme") !== "light";
+    root.setAttribute("data-theme", light ? "light" : "dark");
+    themeButton.textContent = "Theme: " + (light ? "Parchment" : "Obsidian");
+  });
+})();
+</script>
+</body>
+</html>
